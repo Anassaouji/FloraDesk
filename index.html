@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/main.js"></script>
+</head>
+
+<body class="bg-[#8BBB92]">
+    <header class="sticky top-0 bg-[#092328] text-white shadow-sm">
+        <div class="mx-auto px-4 py-4 flex items-center justify-between max-sm:flex-col">
+            <!-- Navigation -->
+            <div class="w-[200px] bg-white rounded-2xl max-sm:mb-2">
+                <img src="./assets/images/Logo.png" alt="logo">
+            </div>
+            <nav aria-label="Navigation principale">
+                <ul class="flex items-center gap-6 text-sm font-medium">
+                    <li>
+                        <a href="./index.html" class="text-green-700 hover:text-green-800">Tableau de bord</a>
+                    </li>
+                    <li>
+                        <a href="#meteo" class="hover:text-green-700">Météo</a>
+                    </li>
+                    <li>
+                        <a href="#article" class="hover:text-green-700">Inventaire</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <section aria-labelledby="welcome-title" class="mb-8">
+            <div class="bg-[#092328] text-white rounded-2xl shadow-md  p-6">
+                <h3 class="font-bold text-3xl">
+                    FloraDesk
+                </h3>
+                <p class="">
+                    Bienvenue sur FloraDesk — Gérez votre inventaire, suivez la météo et prenez soin de vos plantes.
+                </p>
+            </div>
+        </section>
+
+        <section aria-labelledby="kpi-title" class="mb-8 ">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- KPI 1 -->
+                <article class="bg-[#092328] text-white rounded-2xl shadow-sm p-6">
+                    <p class="text-sm mb-2 font-bold">Références (espèces)</p>
+                    <p id="totalReferences" class="text-3xl font-bold text-green-700">24</p>
+                </article>
+
+                <!-- KPI 2 -->
+                <article class="bg-[#092328] text-white rounded-2xl shadow-sm p-6">
+                    <p class="text-sm mb-2 font-bold">Quantité totale</p>
+                    <p id="totalQuantity" class="text-3xl font-bold text-violet-700">357 unités</p>
+                </article>
+
+                <!-- KPI 3 -->
+                <article class="bg-[#092328] text-white rounded-2xl shadow-sm p-6">
+                    <p class="text-sm mb-2 font-bold">Valeur de l'inventaire</p>
+                    <p id="totalValue" class="text-3xl font-bold text-amber-600">14 280 DH</p>
+                </article>
+
+            </div>
+        </section>
+        <section class="w-full flex gap-6 max-[1025px]:flex-col">
+            <aside id="meteo" class="bg-[#092328] max-h-[480px] text-white shadow-sm w-[25%] rounded-lg max-[1025px]:w-full">
+                <div class="bg-[#2A835F] text-white rounded-lg flex justify-between m-4 border">
+                    <input class="p-2 outline-none placeholder-white" type="search" name="cherch" id="cherch"
+                        placeholder="cherche une ville">
+                    <button class=" bg-[#e17100] rounded-tr-lg rounded-br-lg px-2">Cherche</button>
+                </div>
+            </aside>
+            <section class="w-[75%] max-[1025px]:w-full">
+                <div class="bg-[#092328] p-4 rounded-xl text-white max-sm:w-full">
+                    <div class="mb-4">
+                        <h3 class="font-bold">Inventaire des Plantes</h3>
+                        <p class="text-white/60">Consultez, recherchez et gérez vos plantes en toute simplicité. Suivez
+                            les quantités disponibles, les prix et les alertes de stock critique.
+                        </p>
+                    </div>
+                    <div class="flex justify-between max-sm:flex-col gap-2">
+                        <input class="w-[40%] bg-[#2A835F] text-white rounded-lg p-2 outline-none placeholder-white max-sm:w-full"
+                            type="search" name="plant" id="plant" placeholder="Recherche un plante">
+                        <select name="filter" id="filter" class="bg-[#2A835F] text-white rounded-lg p-2 outline-none">
+                            <option value="tous">Tous les categorie</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                        </select>
+                        <select name="tri" id="tri" class="bg-[#2A835F] text-white rounded-lg p-2 outline-none">
+                            <option value="a-z">nom A-Z</option>
+                            <option value="z-a">nom Z-A</option>
+                            <option value="croissant">prix croissant</option>
+                            <option value="décroissant">prix décroissant</option>
+                            <option value="quantite">quantité en stock</option>
+                        </select>
+                        <button class="bg-[#e17100] font-bold text-white p-2 rounded-lg">Ajouter une Plante</button>
+                    </div>
+                </div>
+                <article id="article" class="flex w-full flex-wrap mx-auto mt-4 gap-[10px] max-h-[600px] max-sm:flex-col max-sm:flex-nowrap">
+
+                </article>
+            </section>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
