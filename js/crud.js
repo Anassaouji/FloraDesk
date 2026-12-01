@@ -30,12 +30,14 @@ export function filterPlants(plants) {
 
 export function afichPlants(plants) {
     const article = document.getElementById('article');
+    let sorted = [];
     article.innerHTML = "";
     const nPlanets = plants.filter(plant => {
         return plant.name.toLowerCase().includes(etat.search.toLowerCase()) &&
             (etat.filter === "tous" || plant.category === etat.filter)
     })
-    nPlanets.forEach(plant => {
+    sorted = sorting(nPlanets,etat);
+    sorted.forEach(plant => {
         const div = afichPlant(plant);
         article.append(div);
     });
@@ -65,6 +67,26 @@ function afichPlant(plant) {
                     </div>
                     `
     return div;
+}
+
+function sorting(plants,etat){
+    if(etat.tri === "a-z"){
+        plants.sort((a,b) => a.name > b.name ? 1 : -1);
+    }
+    else if(etat.tri === "z-a"){
+        plants.sort((a,b) => a.name < b.name ? 1 : -1);
+    }
+    else if(etat.tri === "croissant"){
+        plants.sort((a,b) => a.price - b.price);
+    }
+    else if(etat.tri === "décroissant"){
+        plants.sort((a,b) => b.price - a.price);
+    }
+    else if(etat.tri === "quantite"){
+        plants.sort((a,b) => b.quantity - a.quantity);
+    }
+
+return plants;
 }
 
 
