@@ -1,3 +1,6 @@
+import { nbrReference, quantiteTotal, valeurFinanciere } from "./ui.js";
+import { validName, validNumber, validSelection } from "./validation.js";
+
 const etat = {
     search: "",
     filter: "tous",
@@ -14,7 +17,7 @@ export function filterPlants(plants) {
     const filter = document.getElementById("filter");
     filter.addEventListener("change", () => {
         etat.filter = filter.value;
-        
+
         afichPlants(plants)
     })
 
@@ -36,7 +39,7 @@ export function afichPlants(plants) {
         return plant.name.toLowerCase().includes(etat.search.toLowerCase()) &&
             (etat.filter === "tous" || plant.category === etat.filter)
     })
-    sorted = sorting(nPlanets,etat);
+    sorted = sorting(nPlanets, etat);
     sorted.forEach(plant => {
         const div = afichPlant(plant);
         article.append(div);
@@ -45,10 +48,13 @@ export function afichPlants(plants) {
 
 function afichPlant(plant) {
     const div = document.createElement("div");
-    div.classList.add("w-[32%]", "rounded-lg", "bg-white", "p-2", "text-nowrap","max-sm:w-[80%]","mx-auto")
+    div.classList.add("w-[32%]", "rounded-lg", "bg-white", "p-2", "text-nowrap", "max-sm:w-[80%]", "mx-auto")
     div.innerHTML = `<img class="w-[100%] h-[150px] rounded-lg" src="${plant.image}" alt="${plant.name}">
                     <div class="">
-                        <p>${plant.category}</p>
+                            <div class="flex justify-between">
+                            <p>${plant.category}</p>
+                            <p id="stock"></p>
+                            </div>
                         <h2 class="font-bold text-lg">${plant.name}</h2>
                         <p>${plant.scientificName}</p>
                         <p>Arrosage : ${plant.watering}</p>
@@ -69,24 +75,79 @@ function afichPlant(plant) {
     return div;
 }
 
-function sorting(plants,etat){
-    if(etat.tri === "a-z"){
-        plants.sort((a,b) => a.name > b.name ? 1 : -1);
+function sorting(plants, etat) {
+    if (etat.tri === "a-z") {
+        plants.sort((a, b) => a.name.localeCompare(b.name, "fr"));
     }
-    else if(etat.tri === "z-a"){
-        plants.sort((a,b) => a.name < b.name ? 1 : -1);
+    else if (etat.tri === "z-a") {
+        plants.sort((a, b) => b.name.localeCompare(a.name, "fr"));
     }
-    else if(etat.tri === "croissant"){
-        plants.sort((a,b) => a.price - b.price);
+    else if (etat.tri === "croissant") {
+        plants.sort((a, b) => a.price - b.price);
     }
-    else if(etat.tri === "décroissant"){
-        plants.sort((a,b) => b.price - a.price);
+    else if (etat.tri === "décroissant") {
+        plants.sort((a, b) => b.price - a.price);
     }
-    else if(etat.tri === "quantite"){
-        plants.sort((a,b) => b.quantity - a.quantity);
+    else if (etat.tri === "quantite") {
+        plants.sort((a, b) => b.quantity - a.quantity);
     }
 
-return plants;
+    return plants;
 }
 
 
+export function ajouterPlants(plants) {
+    const name = document.getElementById("name");
+    const scientificName = document.getElementById("scientificName");
+    const categoryAjout = document.getElementById("categoryAjout");
+    const exposition = document.getElementById("exposition");
+    const watering = document.getElementById("watering");
+    const quantity = document.getElementById("quantity");
+    const price = document.getElementById("price");
+    const image = document.getElementById("image");
+
+    const modalAjout = document.getElementById("modalAjout");
+    const formAjout = document.getElementById("formAjout");
+
+    const errName = document.getElementById("errName");
+    const errSciense = document.getElementById("errSciense");
+    const errCategory = document.getElementById("errCategory");
+    const errExposition = document.getElementById("errExposition");
+    const errWatering = document.getElementById("errWatering");
+    const errQuantity = document.getElementById("errQuantity");
+    const errPrice = document.getElementById("errPrice");
+
+    formAjout.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        let nom = validName(name, errName);
+        let namScience = validName(scientificName, errSciense);
+        let category = validSelection(categoryAjout, errCategory);
+        let exposiotionValid = validSelection(exposition, errExposition);
+        let arrosage = validSelection(watering, errWatering);
+        let prix = validNumber(price, errPrice);
+        let quantite = validNumber(quantity, errQuantity);
+    
+        if (!nom || !namScience || !category || !exposiotionValid || !arrosage || !quantite || !prix) return;
+
+        const plant = {
+            id: Date.now().toLocaleString(),
+            name: nom,
+            scientificName: namScience,
+            category: category,
+            exposition: exposiotionValid,
+            watering: arrosage,
+            quantity: quantite,
+            price: prix,
+            image: image.value,
+        }
+        plants.push(plant);
+        afichPlants(plants);
+        formAjout.reset();
+        modalAjout.classList.add("hidden")
+        nbrReference(plants)
+        quantiteTotal(plants)
+        valeurFinanciere(plants)
+        console.log("ajouter avec susses", plants)
+    })
+}
