@@ -1,6 +1,11 @@
 import { getPlants } from "./api.js";
 import { afichPlants, ajouterPlants, filterPlants } from "./crud.js";
-import { hideModal, nbrReference, openModal, quantiteTotal, valeurFinanciere } from "./ui.js";
+import { confirmDelete, detectEvent, hideModal, nbrReference, openModal, quantiteTotal, valeurFinanciere } from "./ui.js";
+
+const etat = {
+    idModifier: null,
+    idSuprime: null,
+}
 
 const plants = await getPlants();
 let copyPlants = [...plants];
@@ -12,4 +17,6 @@ openModal();
 nbrReference(copyPlants);
 quantiteTotal(copyPlants);
 valeurFinanciere(copyPlants);
-ajouterPlants(copyPlants);
+ajouterPlants(copyPlants, etat);
+detectEvent(copyPlants, etat);
+confirmDelete(copyPlants, etat);

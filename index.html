@@ -20,7 +20,7 @@
             <nav aria-label="Navigation principale">
                 <ul class="flex items-center gap-6 text-sm font-medium">
                     <li>
-                        <a href="./index.html" class="text-green-700 hover:text-green-800">Tableau de bord</a>
+                        <a href="#TableBord" class="text-green-700 hover:text-green-800">Tableau de bord</a>
                     </li>
                     <li>
                         <a href="#meteo" class="hover:text-green-700">Météo</a>
@@ -45,7 +45,7 @@
             </div>
         </section>
 
-        <section aria-labelledby="kpi-title" class="mb-8 ">
+        <section id="TableBord" class="mb-8 ">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <!-- KPI 1 -->
                 <article class="bg-[#092328] text-white rounded-2xl shadow-sm p-6">
@@ -102,7 +102,8 @@
                             <option value="décroissant">prix décroissant</option>
                             <option value="quantite">quantité en stock</option>
                         </select>
-                        <button id="btnAjout" class="bg-[#e17100] font-bold text-white p-2 rounded-lg">Ajouter une Plante</button>
+                        <button id="btnAjout" class="bg-[#e17100] font-bold text-white p-2 rounded-lg">Ajouter une
+                            Plante</button>
                     </div>
                 </div>
                 <article id="article"
@@ -111,10 +112,10 @@
                 </article>
             </section>
         </section>
+        <!-- form ajout et modification -->
         <div id="modalAjout" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
 
-            <section class="bg-[#0B2429] text-white rounded-xl w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto"
-                role="dialog" aria-modal="true" aria-labelledby="titreModal">
+            <section class="bg-[#0B2429] text-white rounded-xl w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto">
 
                 <header class="flex justify-between items-center mb-5">
                     <h2 id="titreModal" class="text-2xl font-bold">
@@ -138,14 +139,14 @@
                             <label for="name">Nom de la plante</label>
                             <input type="text" id="name" name="name" placeholder="Menthe Poivrée"
                                 class="w-full bg-[#287D5D] rounded-lg p-3 mt-1">
-                                <span id="errName" class="text-red-700 font-bold"></span>
+                            <span id="errName" class="text-red-700 font-bold"></span>
                         </div>
 
                         <div>
                             <label for="scientificName">Nom scientifique</label>
                             <input type="text" id="scientificName" name="scientificName" placeholder="Mentha piperita"
                                 class="w-full bg-[#287D5D] rounded-lg p-3 mt-1">
-                                <span id="errSciense" class="text-red-700 font-bold"></span>
+                            <span id="errSciense" class="text-red-700 font-bold"></span>
                         </div>
 
                         <div>
@@ -167,9 +168,10 @@
                             <select id="exposition" name="exposition" class="w-full bg-[#287D5D] rounded-lg p-3 mt-1">
 
                                 <option value="">Choisir une exposition</option>
-                                <option value="Soleil">Soleil</option>
+                                <option value="Plein soleil">Plein Soleil</option>
                                 <option value="Mi-ombre">Mi-ombre</option>
                                 <option value="Ombre">Ombre</option>
+                                <option value="Lumière indirecte">Lumière indirecte</option>
 
                             </select>
                             <span id="errExposition" class="text-red-700 font-bold"></span>
@@ -192,21 +194,21 @@
                             <label for="quantity">Quantité en stock</label>
                             <input type="number" id="quantity" name="quantity" placeholder="7"
                                 class="w-full bg-[#287D5D] rounded-lg p-3 mt-1">
-                                <span id="errQuantity" class="text-red-700 font-bold"></span>
+                            <span id="errQuantity" class="text-red-700 font-bold"></span>
                         </div>
 
                         <div>
                             <label for="price">Prix unitaire (DH)</label>
-                            <input type="number" id="price" name="price" placeholder="35"
+                            <input type="number" id="price" name="price" placeholder="35" step="any"
                                 class="w-full bg-[#287D5D] rounded-lg p-3 mt-1">
-                                <span id="errPrice" class="text-red-700 font-bold"></span>
+                            <span id="errPrice" class="text-red-700 font-bold"></span>
                         </div>
 
                         <div>
                             <label for="image">URL de l'image (facultatif)</label>
                             <input type="url" id="image" name="image" placeholder="https://..."
                                 class="w-full bg-[#287D5D] rounded-lg p-3 mt-1">
-                                <span id="errImage" class="text-red-700 font-bold"></span>
+                            <span id="errImage" class="text-red-700 font-bold"></span>
                         </div>
 
                     </div>
@@ -224,6 +226,35 @@
                     </div>
 
                 </form>
+            </section>
+        </div>
+        <!-- delete confirmation -->
+        <div id="modalDelete" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+
+            <section class="bg-[#092328] text-white rounded-xl p-6 w-full max-w-md text-center">
+                <h2 id="titreDelete" class="text-xl font-bold mb-3">
+                    Confirmer la suppression
+                </h2>
+
+                <p class="text-gray-300 mb-6">
+                    Êtes-vous sûr de vouloir supprimer cette plante ?
+                    Cette action est irréversible.
+                </p>
+
+                <div class="flex gap-3">
+
+                    <button type="button" id="annulerDelete"
+                        class="flex-1 border border-gray-400 rounded-lg p-3 hover:bg-white/10">
+                        Annuler
+                    </button>
+
+                    <button type="button" id="confirmerDelete"
+                        class="flex-1 bg-red-600 hover:bg-red-700 rounded-lg p-3">
+                        Supprimer
+                    </button>
+
+                </div>
+
             </section>
         </div>
     </main>
