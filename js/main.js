@@ -23,3 +23,11 @@ ajouterPlants(copyPlants, etat);
 detectEvent(copyPlants, etat);
 confirmDelete(copyPlants, etat);
 
+recherchVille();
+const lastCity = localStorage.getItem("lastCity");
+if (lastCity) {
+    const cherch = document.getElementById("cherch");
+    cherch.value = lastCity;
+    const meteo = await getMeteo(lastCity);
+    if (meteo) afficherMeteo(meteo);
+}
