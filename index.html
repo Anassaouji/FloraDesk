@@ -40,7 +40,7 @@
                     FloraDesk
                 </h3>
                 <p class="">
-                    Bienvenue sur FloraDesk — Gérez votre inventaire, suivez la météo et prenez soin de vos plantes.
+                    Bienvenue sur FloraDesk : Gérez votre inventaire, suivez la météo et prenez soin de vos plantes.
                 </p>
             </div>
         </section>
@@ -68,7 +68,7 @@
             </div>
         </section>
         <section class="w-full flex gap-6 max-[1025px]:flex-col">
-            <aside id="meteo"
+            <!-- <aside id="meteo"
                 class="bg-[#092328] max-h-[480px] text-white shadow-sm w-[25%] rounded-lg max-[1025px]:w-full">
                 <div class="bg-[#2A835F] text-white rounded-lg flex justify-between m-4 border">
                     <input class="p-2 outline-none placeholder-white" type="search" name="cherch" id="cherch"
@@ -80,6 +80,26 @@
                     <div id="parentVille"
                         class="flex flex-col items-center justify-center gap-6 border-2 border-dashed m-3 rounded-lg min-h-[350px] ">
                         <p>veuillez Choiser une Ville</p>
+                    </div>
+                </div>
+            </aside> -->
+            <aside id="meteo"
+                class="bg-[#092328] text-white shadow-sm w-[25%] rounded-xl p-4 self-start max-[1025px]:w-full">
+                <h2 class="text-xl font-bold mb-4">Météo de la pépinière</h2>
+                <div class="bg-[#2A835F] rounded-lg flex overflow-hidden border border-white/30">
+                    <input class="p-2 outline-none placeholder-white w-full min-w-0 bg-transparent" type="search"
+                        name="cherch" id="cherch" placeholder="Rechercher une ville" aria-label="Rechercher une ville">
+                    <button type="button" id="btnsearch" class="bg-[#e17100] px-3 hover:bg-orange-600">
+                        Chercher
+                    </button>
+                </div>
+                <span id="errSearch" class="text-center text-red-400 font-bold block mt-2" aria-live="polite">
+                </span>
+                <div id="ville">
+                    <div id="parentVille" class="flex flex-col gap-4 mt-5" aria-live="polite">
+                        <p class="text-center text-gray-400 py-10">
+                            Veuillez choisir une ville.
+                        </p>
                     </div>
                 </div>
             </aside>
