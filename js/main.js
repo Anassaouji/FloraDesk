@@ -1,5 +1,6 @@
 import { getPlants } from "./api.js";
 import { afichPlants, ajouterPlants, filterPlants } from "./crud.js";
+
 import { confirmDelete, detectEvent, hideModal, nbrReference, openModal, quantiteTotal, valeurFinanciere } from "./ui.js";
 
 const etat = {

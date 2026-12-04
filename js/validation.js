@@ -69,3 +69,20 @@ export function validImage(img, msg) {
     }
     return img.value.trim();
 }
+
+export function validSearch(name) {
+    const errSearch = document.getElementById("errSearch");
+    const valid = /^[a-zA-ZÀ-ÿ]+(?: [a-zA-ZÀ-ÿ]+)?$/;
+    errSearch.textContent = "";
+    let value = name.value.trim();
+    if (value === "") {
+        errSearch.textContent = "veuillez entrer le nome de ville"
+        return;
+    }
+    if (!valid.test(value)) {
+        errSearch.textContent = "veuillez entrer lun nom de ville valide";
+        return;
+    }
+    return value;
+
+}

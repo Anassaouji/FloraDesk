@@ -73,7 +73,14 @@
                 <div class="bg-[#2A835F] text-white rounded-lg flex justify-between m-4 border">
                     <input class="p-2 outline-none placeholder-white" type="search" name="cherch" id="cherch"
                         placeholder="cherche une ville">
-                    <button class=" bg-[#e17100] rounded-tr-lg rounded-br-lg px-2">Cherche</button>
+                    <button id="btnsearch" class=" bg-[#e17100] rounded-tr-lg rounded-br-lg px-2">Cherche</button>
+                </div>
+                <span id="errSearch" class="text-center text-red-700 font-bold block"></span>
+                <div id="ville" class="text-white flex flex-col justify-between">
+                    <div id="parentVille"
+                        class="flex flex-col items-center justify-center gap-6 border-2 border-dashed m-3 rounded-lg min-h-[350px] ">
+                        <p>veuillez Choiser une Ville</p>
+                    </div>
                 </div>
             </aside>
             <section class="w-[75%] max-[1025px]:w-full">

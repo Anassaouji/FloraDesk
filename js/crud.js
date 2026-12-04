@@ -36,7 +36,8 @@ export function afichPlants(plants) {
     article.innerHTML = "";
 
     const nPlanets = plants.filter(plant => {
-        return plant.name.toLowerCase().includes(etat.search.toLowerCase()) &&
+        let recherche = etat.search.toLowerCase();
+        return (plant.name.toLowerCase().includes(recherche) || plant.scientificName.toLowerCase().includes(recherche)) &&
             (etat.filter === "tous" || plant.category === etat.filter)
     })
     sorted = sorting(nPlanets, etat);
@@ -137,7 +138,7 @@ export function ajouterPlants(plants, state) {
         if (!nom || !namScience || !category || !exposiotionValid || !arrosage || quantite === undefined || prix === undefined || !img) return;
 
         const plant = {
-            id: `plt-0${plants.length + 1}`,
+            id: Date.now().toLocaleString(),
             name: nom,
             scientificName: namScience,
             category: category,
