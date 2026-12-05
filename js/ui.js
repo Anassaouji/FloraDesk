@@ -9,7 +9,7 @@ export function hideModal(etat) {
         if (btn) {
             modalAjout.classList.add("hidden");
             resetModal();
-            etat.idModifier=null;
+            etat.idModifier = null;
         }
     })
 }
@@ -103,7 +103,7 @@ export function detectEvent(plants, etat) {
     })
 }
 
-export function confirmDelete(plants, etat) {
+export function confirmDelete(plants, etat, etatFiltrage) {
     const modalDelete = document.getElementById("modalDelete");
     modalDelete.addEventListener("click", (e) => {
         const anulle = e.target.closest("#annulerDelete");
@@ -113,7 +113,7 @@ export function confirmDelete(plants, etat) {
             etat.idSuprime = null;
         }
         if (confirmerDelete && etat.idSuprime !== null) {
-            deletePlant(plants, etat.idSuprime);
+            deletePlant(plants, etat.idSuprime,etatFiltrage);
             etat.idSuprime = null;
         }
     })
