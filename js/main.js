@@ -3,6 +3,7 @@ import { afichPlants, ajouterPlants } from "./crud.js";
 import { filterPlants } from "./filters.js";
 import { afficherMeteo, recherchVille } from "./meteo.js";
 import { getMeteo } from "./meteoAPI.js";
+import { getPepiniere } from "./storage.js";
 import { confirmDelete, detectEvent, hideModal, openModal } from "./ui.js";
 
 const etat = {
@@ -16,16 +17,16 @@ const etatFiltrage = {
     tri: "a-z"
 }
 
-const plants = await getPlants();
+const plants = getPepiniere("plants") ?? await getPlants();
 let copyPlants = [...plants];
 afichPlants(copyPlants, etatFiltrage)
-
 filterPlants(copyPlants, etatFiltrage)
+
 hideModal(etat);
 openModal();
-ajouterPlants(copyPlants, etat);
+ajouterPlants(copyPlants, etat,etatFiltrage);
 detectEvent(copyPlants, etat);
-confirmDelete(copyPlants, etat);
+confirmDelete(copyPlants, etat,etatFiltrage);
 
 recherchVille();
 const lastCity = localStorage.getItem("lastCity");

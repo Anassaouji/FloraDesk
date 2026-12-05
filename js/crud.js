@@ -1,15 +1,15 @@
 import { sorting } from "./filters.js";
+import { setPepiniere } from "./storage.js";
 import { alerteStock, emptyData, nbrReference, quantiteTotal, valeurFinanciere } from "./ui.js";
 import { validImage, validName, validPrice, validQuantite, validSelection } from "./validation.js";
 
 
 
 
-export function afichPlants(plants,etat) {
+export function afichPlants(plants, etat) {
     const article = document.getElementById('article');
     let sorted = [];
     article.innerHTML = "";
-
     const nPlanets = plants.filter(plant => {
         let recherche = etat.search.toLowerCase();
         return (plant.name.toLowerCase().includes(recherche) || plant.scientificName.toLowerCase().includes(recherche)) &&
@@ -55,7 +55,7 @@ function afichPlant(plant) {
 }
 
 
-export function ajouterPlants(plants, state) {
+export function ajouterPlants(plants, state, etat) {
     const name = document.getElementById("name");
     const scientificName = document.getElementById("scientificName");
     const categoryAjout = document.getElementById("categoryAjout");
@@ -106,13 +106,15 @@ export function ajouterPlants(plants, state) {
         if (state.idModifier !== null) {
             const id = state.idModifier;
             plants[id] = { ...plant, id: plants[id].id };
+            setPepiniere("plants", plants);
             state.idModifier = null
         }
         else {
             plants.push(plant);
+            setPepiniere("plants", plants);
         }
 
-        afichPlants(plants);
+        afichPlants(plants, etat);
         formAjout.reset();
         modalAjout.classList.add("hidden")
         nbrReference(plants)
@@ -150,11 +152,12 @@ export function updatPlant(plants, btn) {
     return index;
 }
 
-export function deletePlant(plants, index) {
+export function deletePlant(plants, index,etat) {
 
     plants.splice(index, 1);
+    setPepiniere("plants", plants);
     actualiserKPis(plants);
-    afichPlants(plants)
+    afichPlants(plants,etat)
     const modalDelete = document.getElementById("modalDelete");
     modalDelete.classList.add("hidden");
 }
