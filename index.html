@@ -73,7 +73,8 @@
                 <h2 class="text-xl font-bold mb-4">Météo de la pépinière</h2>
                 <div class="bg-[#2A835F] rounded-lg flex overflow-hidden border border-white/30">
                     <input class="p-2 outline-none placeholder-white w-full min-w-0 bg-transparent" type="search"
-                        name="cherch" id="cherch" placeholder="Rechercher une ville" aria-label="Rechercher une ville">
+                        name="cherch" id="cherch" placeholder="Rechercher une ville" aria-label="Rechercher une ville"
+                        aria-label="Rechercher une ville" aria-describedby="errSearch">
                     <button type="button" id="btnsearch" class="bg-[#e17100] px-3 hover:bg-orange-600">
                         Chercher
                     </button>
@@ -99,15 +100,18 @@
                     <div class="flex justify-between max-sm:flex-col gap-2">
                         <input
                             class="w-[40%] bg-[#2A835F] text-white rounded-lg p-2 outline-none placeholder-white max-sm:w-full"
-                            type="search" name="plant" id="plant" placeholder="Recherche un plante">
-                        <select name="filter" id="filter" class="bg-[#2A835F] text-white rounded-lg p-2 outline-none">
+                            type="search" name="plant" id="plant" placeholder="Recherche un plante"
+                            aria-label="Rechercher une plante">
+                        <select name="filter" id="filter" class="bg-[#2A835F] text-white rounded-lg p-2 outline-none"
+                            aria-label="Filtrer par catégorie">
                             <option value="tous">Tous les categorie</option>
                             <option value="Plante d'intérieur">Plante d'intérieur</option>
                             <option value="Aromatique">Aromatique</option>
                             <option value="Arbre fruitier">Arbre fruitier</option>
                             <option value="Succulente">Succulente</option>
                         </select>
-                        <select name="tri" id="tri" class="bg-[#2A835F] text-white rounded-lg p-2 outline-none">
+                        <select name="tri" id="tri" class="bg-[#2A835F] text-white rounded-lg p-2 outline-none"
+                            aria-label="Trier les plantes">
                             <option value="a-z">nom A-Z</option>
                             <option value="z-a">nom Z-A</option>
                             <option value="croissant">prix croissant</option>
@@ -119,8 +123,9 @@
                         </button>
                     </div>
                 </div>
-                <article id="article" class="flex w-full flex-wrap mx-auto mt-4 gap-[10px] max-h-[600px] max-sm:flex-col max-sm:flex-nowrap">
-                    <div id="empty" class="w-full text-center bg-white border rounded-lg" >
+                <article id="article"
+                    class="flex w-full flex-wrap mx-auto mt-4 gap-[10px] max-h-[600px] max-sm:flex-col max-sm:flex-nowrap">
+                    <div id="empty" class="w-full text-center bg-white border rounded-lg">
 
                     </div>
                 </article>
@@ -136,7 +141,8 @@
                         Ajouter une plante
                     </h2>
 
-                    <button type="button" id="closeModal" aria-label="Fermer" class="text-3xl hover:text-red-500">
+                    <button type="button" id="closeModal" aria-label="Fermer" class="text-3xl hover:text-red-500"
+                        aria-label="Fermer la fenêtre">
                         &times;
                     </button>
                 </header>
