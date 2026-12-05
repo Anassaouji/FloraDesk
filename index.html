@@ -68,21 +68,6 @@
             </div>
         </section>
         <section class="w-full flex gap-6 max-[1025px]:flex-col">
-            <!-- <aside id="meteo"
-                class="bg-[#092328] max-h-[480px] text-white shadow-sm w-[25%] rounded-lg max-[1025px]:w-full">
-                <div class="bg-[#2A835F] text-white rounded-lg flex justify-between m-4 border">
-                    <input class="p-2 outline-none placeholder-white" type="search" name="cherch" id="cherch"
-                        placeholder="cherche une ville">
-                    <button id="btnsearch" class=" bg-[#e17100] rounded-tr-lg rounded-br-lg px-2">Cherche</button>
-                </div>
-                <span id="errSearch" class="text-center text-red-700 font-bold block"></span>
-                <div id="ville" class="text-white flex flex-col justify-between">
-                    <div id="parentVille"
-                        class="flex flex-col items-center justify-center gap-6 border-2 border-dashed m-3 rounded-lg min-h-[350px] ">
-                        <p>veuillez Choiser une Ville</p>
-                    </div>
-                </div>
-            </aside> -->
             <aside id="meteo"
                 class="bg-[#092328] text-white shadow-sm w-[25%] rounded-xl p-4 self-start max-[1025px]:w-full">
                 <h2 class="text-xl font-bold mb-4">Météo de la pépinière</h2>
@@ -96,7 +81,7 @@
                 <span id="errSearch" class="text-center text-red-400 font-bold block mt-2" aria-live="polite">
                 </span>
                 <div id="ville">
-                    <div id="parentVille" class="flex flex-col gap-4 mt-5" aria-live="polite">
+                    <div id="parentVille" class="flex font-bold flex-col gap-4 mt-5" aria-live="polite">
                         <p class="text-center text-gray-400 py-10">
                             Veuillez choisir une ville.
                         </p>
@@ -129,13 +114,15 @@
                             <option value="décroissant">prix décroissant</option>
                             <option value="quantite">quantité en stock</option>
                         </select>
-                        <button id="btnAjout" class="bg-[#e17100] font-bold text-white p-2 rounded-lg">Ajouter une
-                            Plante</button>
+                        <button id="btnAjout" class="bg-[#e17100] font-bold text-white p-2 rounded-lg">
+                            Ajouter une Plante
+                        </button>
                     </div>
                 </div>
-                <article id="article"
-                    class="flex w-full flex-wrap mx-auto mt-4 gap-[10px] max-h-[600px] max-sm:flex-col max-sm:flex-nowrap">
+                <article id="article" class="flex w-full flex-wrap mx-auto mt-4 gap-[10px] max-h-[600px] max-sm:flex-col max-sm:flex-nowrap">
+                    <div id="empty" class="w-full text-center bg-white border rounded-lg" >
 
+                    </div>
                 </article>
             </section>
         </section>
