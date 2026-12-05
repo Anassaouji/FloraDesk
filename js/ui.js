@@ -95,7 +95,7 @@ export function detectEvent(plants, etat) {
             const id = delet.closest(".cardP").dataset.id;
             const index = plants.findIndex(plant => plant.id === id);
             etat.idSuprime = index;
-            
+
         }
     })
 }
@@ -114,4 +114,14 @@ export function confirmDelete(plants, etat) {
             etat.idSuprime = null;
         }
     })
+}
+
+export function emptyData(data) {
+    if (data.length === 0) {
+        const article = document.getElementById("article");
+        article.innerHTML = `
+        <div class="flex items-center justify-center bg-white border border-white w-full h-[360px] rounded-lg">
+            <p class="font-bold">Aucune Plant Trouve</p>
+        </div>`
+    }
 }

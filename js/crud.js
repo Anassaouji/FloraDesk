@@ -1,4 +1,4 @@
-import { alerteStock, nbrReference, quantiteTotal, valeurFinanciere } from "./ui.js";
+import { alerteStock, emptyData, nbrReference, quantiteTotal, valeurFinanciere } from "./ui.js";
 import { validImage, validName, validPrice, validQuantite, validSelection } from "./validation.js";
 
 const etat = {
@@ -48,6 +48,7 @@ export function afichPlants(plants) {
     nbrReference(sorted);
     quantiteTotal(sorted);
     valeurFinanciere(sorted);
+    emptyData(sorted);
 }
 
 function afichPlant(plant) {
