@@ -1,36 +1,11 @@
+import { sorting } from "./filters.js";
 import { alerteStock, emptyData, nbrReference, quantiteTotal, valeurFinanciere } from "./ui.js";
 import { validImage, validName, validPrice, validQuantite, validSelection } from "./validation.js";
 
-const etat = {
-    search: "",
-    filter: "tous",
-    tri: "a-z"
-}
-
-export function filterPlants(plants) {
-    const plant = document.getElementById("plant");
-    plant.addEventListener("input", () => {
-        etat.search = plant.value;
-        afichPlants(plants)
-    })
-
-    const filter = document.getElementById("filter");
-    filter.addEventListener("change", () => {
-        etat.filter = filter.value;
-        afichPlants(plants)
-    })
-
-    const tri = document.getElementById("tri");
-
-    tri.addEventListener("change", () => {
-        etat.tri = tri.value;
-        afichPlants(plants)
-    })
-}
 
 
 
-export function afichPlants(plants) {
+export function afichPlants(plants,etat) {
     const article = document.getElementById('article');
     let sorted = [];
     article.innerHTML = "";
@@ -45,9 +20,7 @@ export function afichPlants(plants) {
         const div = afichPlant(plant);
         article.append(div);
     });
-    nbrReference(sorted);
-    quantiteTotal(sorted);
-    valeurFinanciere(sorted);
+    actualiserKPis(plants);
     emptyData(sorted);
 }
 
@@ -59,7 +32,7 @@ function afichPlant(plant) {
                     <div class="">
                             <div class="flex justify-between items-center">
                             <p>${plant.category}</p>
-                            <p id="stock" class="mt-2">${alerteStock(plant)}</p>
+                            <p class="mt-2">${alerteStock(plant)}</p>
                             </div>
                         <h2 class="font-bold text-lg">${plant.name}</h2>
                         <p>${plant.scientificName}</p>
@@ -68,37 +41,17 @@ function afichPlant(plant) {
                         <div class="flex justify-between items-center">
                             <p>Prix : ${plant.price} DH</p>
                             <div>
-                                <button class="bg-[#092328] text-white p-2 rounded-lg">
-                                    <img class="edit w-[20px] rounded-lg" src="./assets/images/edit.png" alt="edit">
+                                <button class="edit bg-[#092328] text-white p-2 rounded-lg">
+                                    <img class="w-[20px] rounded-lg" src="./assets/images/edit.png" alt="edit">
                                 </button>
-                                <button class="bg-[#092328] text-white p-2 rounded-lg">
-                                    <img class="delete w-[20px] rounded-lg" src="./assets/images/delete.png" alt="edit">
+                                <button class="delete bg-[#092328] text-white p-2 rounded-lg">
+                                    <img class="w-[20px] rounded-lg" src="./assets/images/delete.png" alt="edit">
                                 </button>
                             </div>
                         </div>
                     </div>
                     `
     return div;
-}
-
-function sorting(plants, etat) {
-    if (etat.tri === "a-z") {
-        plants.sort((a, b) => a.name.localeCompare(b.name, "fr"));
-    }
-    else if (etat.tri === "z-a") {
-        plants.sort((a, b) => b.name.localeCompare(a.name, "fr"));
-    }
-    else if (etat.tri === "croissant") {
-        plants.sort((a, b) => a.price - b.price);
-    }
-    else if (etat.tri === "décroissant") {
-        plants.sort((a, b) => b.price - a.price);
-    }
-    else if (etat.tri === "quantite") {
-        plants.sort((a, b) => b.quantity - a.quantity);
-    }
-
-    return plants;
 }
 
 
@@ -152,7 +105,7 @@ export function ajouterPlants(plants, state) {
 
         if (state.idModifier !== null) {
             const id = state.idModifier;
-            plants[id] = plant;
+            plants[id] = { ...plant, id: plants[id].id };
             state.idModifier = null
         }
         else {
@@ -200,10 +153,14 @@ export function updatPlant(plants, btn) {
 export function deletePlant(plants, index) {
 
     plants.splice(index, 1);
-    nbrReference(plants);
-    quantiteTotal(plants);
-    valeurFinanciere(plants);
+    actualiserKPis(plants);
     afichPlants(plants)
     const modalDelete = document.getElementById("modalDelete");
     modalDelete.classList.add("hidden");
+}
+
+export function actualiserKPis(plants) {
+    nbrReference(plants);
+    quantiteTotal(plants);
+    valeurFinanciere(plants);
 }

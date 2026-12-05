@@ -1,24 +1,28 @@
 import { getPlants } from "./api.js";
-import { afichPlants, ajouterPlants, filterPlants } from "./crud.js";
+import { afichPlants, ajouterPlants } from "./crud.js";
+import { filterPlants } from "./filters.js";
 import { afficherMeteo, recherchVille } from "./meteo.js";
 import { getMeteo } from "./meteoAPI.js";
-import { confirmDelete, detectEvent, hideModal, nbrReference, openModal, quantiteTotal, valeurFinanciere } from "./ui.js";
+import { confirmDelete, detectEvent, hideModal, openModal } from "./ui.js";
 
 const etat = {
     idModifier: null,
     idSuprime: null,
 }
 
+const etatFiltrage = {
+    search: "",
+    filter: "tous",
+    tri: "a-z"
+}
+
 const plants = await getPlants();
 let copyPlants = [...plants];
-afichPlants(copyPlants)
+afichPlants(copyPlants, etatFiltrage)
 
-filterPlants(copyPlants)
-hideModal();
+filterPlants(copyPlants, etatFiltrage)
+hideModal(etat);
 openModal();
-nbrReference(copyPlants);
-quantiteTotal(copyPlants);
-valeurFinanciere(copyPlants);
 ajouterPlants(copyPlants, etat);
 detectEvent(copyPlants, etat);
 confirmDelete(copyPlants, etat);

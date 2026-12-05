@@ -1,6 +1,6 @@
 import { deletePlant, updatPlant } from "./crud.js";
 
-export function hideModal() {
+export function hideModal(etat) {
     const modalAjout = document.getElementById("modalAjout");
     modalAjout.addEventListener("click", (e) => {
         const closeModal = e.target.closest("#closeModal");
@@ -9,6 +9,7 @@ export function hideModal() {
         if (btn) {
             modalAjout.classList.add("hidden");
             resetModal();
+            etat.idModifier=null;
         }
     })
 }
@@ -57,6 +58,7 @@ export function resetModal() {
     const errWatering = document.getElementById("errWatering");
     const errQuantity = document.getElementById("errQuantity");
     const errPrice = document.getElementById("errPrice");
+    const errImage = document.getElementById("errImage");
 
     errName.textContent = "";
     errSciense.textContent = "";
@@ -65,6 +67,7 @@ export function resetModal() {
     errWatering.textContent = "";
     errQuantity.textContent = "";
     errPrice.textContent = "";
+    errImage.textContent = "";
     form.reset();
 }
 

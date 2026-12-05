@@ -9,9 +9,9 @@ export function recherchVille() {
         const cherch = document.getElementById("cherch");
         let cherchvalue = validSearch(cherch);
         if (!cherchvalue) return;
-        localStorage.setItem("lastCity", cherchvalue);
         const meteo = await getMeteo(cherchvalue);
         if (!meteo) return
+        localStorage.setItem("lastCity", cherchvalue);
         afficherMeteo(meteo);
     })
 }

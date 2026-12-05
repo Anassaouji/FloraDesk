@@ -1,6 +1,6 @@
 
 export function validName(name, msg) {
-    const valid = /^[a-zA-Z]{3,30}(?: [a-zA-Z]{3,30})*$/;
+    const valid = /^[a-zA-ZÀ-ÿ]{3,30}(?: [a-zA-ZÀ-ÿ]{3,30})*$/;
     msg.textContent = "";
     if (name.value.trim() === "") {
         msg.textContent = "vous Povez remplir le champ";
