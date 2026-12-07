@@ -20,7 +20,11 @@ export async function getCordonne(latitude, longitude) {
 
 export async function getMeteo(ville) {
     const parentVille = document.getElementById("parentVille");
+    const btnbtnsearch = document.getElementById("btnsearch");
     try {
+        btnbtnsearch.disabled = true;
+        btnbtnsearch.textContent = "Chargement";
+        btnbtnsearch.classList.add("cursor-not-allowed");
         parentVille.innerHTML = "Chargement";
         const city = await getCity(ville);
         const current = await getCordonne(city.latitude, city.longitude);
@@ -29,12 +33,12 @@ export async function getMeteo(ville) {
         return { current, city };
     }
     catch (err) {
-        if (err instanceof TypeError) {
-            parentVille.textContent =
-                "Erreur de connexion Veuillez réessayer";
-        } else {
-            parentVille.textContent = err.message;
-        }
+        parentVille.textContent = err.message;
+    }
+    finally {
+        btnbtnsearch.disabled = false;
+        btnbtnsearch.textContent = "Chercher";
+        btnbtnsearch.classList.remove("cursor-not-allowed");
     }
 
 }

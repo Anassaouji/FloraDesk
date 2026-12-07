@@ -25,10 +25,10 @@ export function filterPlants(plants, etat) {
 
 export function sorting(plants, etat) {
     if (etat.tri === "a-z") {
-        plants.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+        plants.sort((a, b) => a.name.localeCompare(b.name));
     }
     else if (etat.tri === "z-a") {
-        plants.sort((a, b) => b.name.localeCompare(a.name, "fr"));
+        plants.sort((a, b) => b.name.localeCompare(a.name));
     }
     else if (etat.tri === "croissant") {
         plants.sort((a, b) => a.price - b.price);

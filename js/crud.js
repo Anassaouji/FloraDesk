@@ -117,7 +117,7 @@ export function ajouterPlants(plants, state, etat) {
         afichPlants(plants, etat);
         formAjout.reset();
         modalAjout.classList.add("hidden")
-        nbrReference(plants)
+        nbrReference(plants);
         quantiteTotal(plants)
         valeurFinanciere(plants)
         console.log("ajouter avec susses", plants);
@@ -147,17 +147,17 @@ export function updatPlant(plants, btn) {
         watering.value = plant.watering,
         quantity.value = plant.quantity,
         price.value = plant.price,
-        image.value = plant.image
+        image.value = plant.image === "assets/images/defaultImage.avif" ? "" : plant.image;
 
     return index;
 }
 
-export function deletePlant(plants, index,etat) {
-
+export function deletePlant(plants, index, etat) {
+    if (index < 0 || index >= plants.length) return;
     plants.splice(index, 1);
     setPepiniere("plants", plants);
     actualiserKPis(plants);
-    afichPlants(plants,etat)
+    afichPlants(plants, etat)
     const modalDelete = document.getElementById("modalDelete");
     modalDelete.classList.add("hidden");
 }
