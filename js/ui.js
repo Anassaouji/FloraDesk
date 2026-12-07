@@ -20,7 +20,10 @@ export function openModal() {
     btnAjout.addEventListener("click", () => {
         modalAjout.classList.remove("hidden");
         const titreModal = document.getElementById("titreModal");
+        const addPlant = document.getElementById("addPlant");
         titreModal.textContent = "Ajouter une plante";
+        addPlant.textContent = "Ajouter la plante";
+
 
     })
 }
@@ -88,8 +91,10 @@ export function detectEvent(plants, etat) {
         if (update) {
             const modalAjout = document.getElementById("modalAjout");
             const titreModal = document.getElementById("titreModal");
+            const addPlant = document.getElementById("addPlant");
             modalAjout.classList.remove("hidden");
             titreModal.textContent = "Modifier une plante";
+            addPlant.textContent = "Modifier la plante";
             etat.idModifier = updatPlant(plants, update);
         }
         if (delet) {
@@ -113,7 +118,7 @@ export function confirmDelete(plants, etat, etatFiltrage) {
             etat.idSuprime = null;
         }
         if (confirmerDelete && etat.idSuprime !== null) {
-            deletePlant(plants, etat.idSuprime,etatFiltrage);
+            deletePlant(plants, etat.idSuprime, etatFiltrage);
             etat.idSuprime = null;
         }
     })

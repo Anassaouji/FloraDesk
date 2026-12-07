@@ -29,7 +29,7 @@ export function validQuantite(number, msg) {
         msg.textContent = "veuillez remplir le champ";
         return;
     }
-    if (!/^\d+(?:\d)?$/.test(Number(number.value.trim()))) {
+    if (!/^\d+$/.test(Number(number.value.trim()))) {
         msg.textContent = "veuillez entrer un nombre positif pas de vergulle";
         return;
     }
